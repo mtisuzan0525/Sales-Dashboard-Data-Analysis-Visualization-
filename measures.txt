@@ -1,0 +1,10 @@
+-- Paste these into a 'Measures' table
+Sales = SUM(Sales[Sales])
+Profit = SUM(Sales[Profit])
+Orders = DISTINCTCOUNT(Sales[Order_ID])
+Customers = DISTINCTCOUNT(Sales[Customer])
+AOV = DIVIDE([Sales], [Orders])
+
+-- Date intelligence
+Sales LY = CALCULATE([Sales], SAMEPERIODLASTYEAR('Date'[Date]))
+YoY Sales % = DIVIDE([Sales] - [Sales LY], [Sales LY])
